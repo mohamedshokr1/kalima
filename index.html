@@ -197,7 +197,7 @@ var WORDS = [
  {w:'قصيدة', m:'كلام موزون مقفّى من الشعر', o:'من الجذر «ق‑ص‑د» على وزن فَعِيلة'},
  {w:'مفتاح', m:'اللي بتفتح بيه الباب', o:'من الجذر «ف‑ت‑ح» على وزن مِفعال، من الفَتح'},
  {w:'مصباح', m:'اللي بينوّر المكان', o:'من الجذر «ص‑ب‑ح» على وزن مِفعال، من الصُبح والنور'},
- {w:'مسجد', m:'مكان الصلاة', o:'من الجذر «س‑ج‑د» على وزن مَسجِد، من السجود'},
+ {w:'مساجد', m:'أماكن الصلاة', o:'من الجذر «س‑ج‑د» على وزن مَفاعِل، جمع مَسجِد'},
  {w:'مسطرة', m:'أداة مستقيمة بترسم وتقيس بيها الخطوط', o:'من الجذر «س‑ط‑ر» على وزن مِفعَلة، من السَّطر'},
  {w:'خزانة', m:'دولاب بيتحفظ فيه الهدوم أو الحاجات', o:'من الجذر «خ‑ز‑ن» على وزن فِعالة، من الخَزْن'},
  {w:'مزرعة', m:'أرض بيتزرع فيها وبيتربى فيها الحيوانات', o:'من الجذر «ز‑ر‑ع» على وزن مَفعَلة، اسم مكان'},
@@ -258,6 +258,7 @@ function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'
 var EPOCH=new Date(2026,0,1).getTime();
 function dayNum(){var d=new Date();var m=new Date(d.getFullYear(),d.getMonth(),d.getDate());return Math.round((m-EPOCH)/86400000)}
 var TODAY=dayNum();
+WORDS=WORDS.filter(function(x){return norm(x.w).length===LEN});
 var IDX=((TODAY*7+3)%WORDS.length+WORDS.length)%WORDS.length;
 var ANSWER=WORDS[IDX], ANS=norm(ANSWER.w);
 var DICT={}; WORDS.forEach(function(w){DICT[norm(w.w)]=1}); EXTRA.forEach(function(w){var n=norm(w); if(n.length===LEN)DICT[n]=1});
